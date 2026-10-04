@@ -14,6 +14,10 @@ flowchart LR
 
 ## Component responsibilities
 
+## Medallion Architecture
+
+The platform uses a Bronze/Silver/Gold Medallion Architecture for data processing. Bronze preserves source-aligned files, Silver produces validated canonical data, and Gold contains the SQL Server dimensional warehouse and analytics views.
+
 | Component | Responsibility |
 |---|---|
 | Python | Ingestion, validation, metadata, and loading utilities |
