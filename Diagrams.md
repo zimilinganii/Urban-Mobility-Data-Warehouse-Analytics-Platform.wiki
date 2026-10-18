@@ -1,5 +1,20 @@
 # Diagrams
 
+## DEV environment flow
+
+```mermaid
+flowchart LR
+  VS[VS Code] --> VENV[Python .venv]
+  VENV --> ING[Ingestion script]
+  ING --> B[Bronze Parquet]
+  B --> S[Silver Parquet]
+  S --> SQL[SQL Server DEV]
+  SQL --> PBI[Power BI Desktop]
+  G[Git and GitHub] -. version controls .-> VS
+```
+
+This is the first complete environment to configure. TEST and PROD will be added after this flow is stable.
+
 ## Data flow
 
 ```mermaid

@@ -18,6 +18,8 @@ Planning and early repository setup. The first implementation focus is source pr
 - [[Batch and Backfill Strategy]]
 - [[Data Quality]]
 - [[Environments and Migrations]]
+- [[Environment Setup and Development Workflow]]
+- [[Environment Strategy]]
 - [[Git Workflow and Pull Requests]]
 - [[Testing and CI CD]]
 - [[Airflow dbt and Docker]]
