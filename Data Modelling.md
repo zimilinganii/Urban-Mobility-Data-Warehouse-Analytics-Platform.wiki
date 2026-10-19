@@ -11,15 +11,23 @@ Business concepts include Trip, pickup/dropoff location, pickup/dropoff time, Ve
 The conceptual model shows the important business concepts without implementation details such as columns, data types, or SQL schemas.
 
 ```mermaid
-erDiagram
-    TRIP }o--|| LOCATION : starts_at
-    TRIP }o--|| LOCATION : ends_at
-    TRIP }o--|| DATE : pickup_date
-    TRIP }o--|| DATE : dropoff_date
-    TRIP }o--|| VENDOR : provided_by
-    TRIP }o--|| PAYMENT_TYPE : paid_with
-    TRIP }o--|| RATE_CODE : uses
-    TRIP }o--o WEATHER_OBSERVATION : may_be_affected_by
+flowchart LR
+    Trip[Taxi Trip]
+    Pickup[Pickup Location]
+    Dropoff[Drop-off Location]
+    Time[Trip Time]
+    Vendor[Taxi Vendor]
+    Payment[Payment Type]
+    Rate[Rate Code]
+    Weather[Weather Observation]
+
+    Trip --> Pickup
+    Trip --> Dropoff
+    Trip --> Time
+    Trip --> Vendor
+    Trip --> Payment
+    Trip --> Rate
+    Weather -. optional context .-> Trip
 ```
 
 The purpose of this model is to answer: what business concepts exist, and how are they related?
