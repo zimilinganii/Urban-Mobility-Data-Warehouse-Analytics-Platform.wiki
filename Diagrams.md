@@ -1,5 +1,9 @@
 # Diagrams
 
+## Data modelling diagrams
+
+The conceptual, logical, and physical modelling diagrams are maintained on [[Data Modelling]]. They show the progression from business concepts to the proposed SQL Server star schema.
+
 ## DEV environment flow
 
 ```mermaid
