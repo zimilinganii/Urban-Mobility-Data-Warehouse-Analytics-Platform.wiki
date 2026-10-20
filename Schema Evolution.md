@@ -38,3 +38,5 @@ Profile a newer TLC period and compare:
 - Timestamp formats
 
 Do not force the 2009 data to look modern without recording what was unavailable and why.
+
+The January 2009 profile is a baseline snapshot, not a general description of all TLC data. Each additional year or month should produce its own profile summary and source-to-target mapping notes before shared transformation rules are introduced.

@@ -4,7 +4,11 @@
 
 This page records how observed source fields are expected to move from the 2009 TLC trip file through Silver and into the SQL Server warehouse. The mapping is a working design and must be revalidated against newer source periods.
 
-## 2009 source profile summary
+## Initial profiling snapshot: January 2009
+
+The statistics below describe only the January 2009 Yellow Taxi file that was profiled. They are not assumed to represent every month, taxi product, or historical year. Row counts, missingness, code values, and data-quality patterns must be recalculated for each source partition during ingestion.
+
+## January 2009 source profile summary
 
 | Observation | Result |
 |---|---:|
@@ -22,7 +26,9 @@ This page records how observed source fields are expected to move from the 2009 
 | Invalid pickup coordinates | 4 longitude, 3 latitude |
 | Invalid drop-off coordinates | 4 longitude, 3 latitude |
 
-## 2009 field mapping
+## Provisional field mapping
+
+This mapping is based on the January 2009 schema. It is a starting point for the canonical Silver design, not a final mapping for all years. A source-period mapping should be maintained when a later file has different fields or meanings.
 
 | Source field | Silver canonical field | Gold/warehouse target | Initial handling |
 |---|---|---|---|
@@ -78,3 +84,7 @@ No lookup mapping can be created for `Rate_Code` or `mta_tax` for this 2009 file
 - Gold uses descriptive dimensions and surrogate keys where a reliable mapping exists.
 - Unknown or unavailable dimension members must be explicit, not silently fabricated.
 - Each mapping should record its source, effective period, and evidence.
+
+## Required comparison before finalising the model
+
+Profile at least one newer TLC period and compare it with January 2009. Record differences in a separate source-period section rather than overwriting this snapshot. Final validation rules and the canonical schema should be approved only after the comparison.
